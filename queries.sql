@@ -50,16 +50,16 @@ INSERT INTO Bookings (booking_id, user_id, vehicle_id, start_date, end_date, sta
 
 SELECT b.booking_id, u.name as customer_name, v.name as vehicle_name, b.start_date, b.end_date, b.status FROM Bookings as b
 JOIN Users as u on u.user_id = b.user_id
-JOIN Vehicles as v on v.vehicle_id = b.vehicle_id
+JOIN Vehicles as v on v.vehicle_id = b.vehicle_id;
 
 SELECT * FROM Vehicles as v
 WHERE NOT EXISTS (SELECT status FROM Bookings as b WHERE v.vehicle_id = b.vehicle_id)
-ORDER BY vehicle_id ASC
+ORDER BY vehicle_id ASC;
 
 SELECT * FROM Vehicles as v
-WHERE( v.type = 'car' AND v.status = 'available')
+WHERE( v.type = 'car' AND v.status = 'available');
 
 SELECT v.name as vehicle_name, COUNT(b.vehicle_id) as total_bookings FROM Bookings as b 
 JOIN Vehicles as v on v.vehicle_id = b.vehicle_id
 GROUP BY v.name
-HAVING COUNT(b.vehicle_id) > 2
+HAVING COUNT(b.vehicle_id) > 2;
